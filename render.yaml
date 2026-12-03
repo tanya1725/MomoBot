@@ -13,7 +13,7 @@ services:
       - key: APP_KEY
         generateValue: true
       - key: APP_URL
-        value: https://momobot.onrender.com
+        value: https://momobot-z5r2.onrender.com
       - key: DB_CONNECTION
         value: sqlite
       - key: DB_DATABASE

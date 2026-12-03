@@ -14,7 +14,6 @@ RUN composer install --no-dev --optimize-autoloader --no-interaction \
     && php artisan config:clear \
     && php artisan migrate --force \
     && php artisan view:cache \
-    && php artisan route:cache \
     && chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache /var/www/html/database
 
 RUN sed -i 's!/var/www/html!/var/www/html/public!' /etc/apache2/sites-available/000-default.conf \
