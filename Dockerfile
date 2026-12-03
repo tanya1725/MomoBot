@@ -10,6 +10,7 @@ WORKDIR /var/www/html
 COPY . .
 
 RUN composer install --no-dev --optimize-autoloader --no-interaction \
+    && composer dump-autoload --optimize --no-interaction \
     && php -r "file_exists('database/database.sqlite') || touch('database/database.sqlite');" \
     && php artisan config:clear \
     && php artisan migrate --force \
