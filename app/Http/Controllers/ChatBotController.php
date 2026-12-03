@@ -72,12 +72,10 @@ public function chat(Request $request)
 
         return response()->json(['reply' => $reply]);
 
-    } catch (\Exception $e) {
-
-
+    } catch (\Throwable $e) {
         return response()->json([
-            'reply' => "Error: " . $e->getMessage()
-        ]);
+            'reply' => get_class($e) . ': ' . $e->getMessage()
+        ], 500);
     }
 }
 public function getMessages($user_id)
