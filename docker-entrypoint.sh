@@ -11,7 +11,6 @@ chmod -R ug+rwX /var/www/html/storage /var/www/html/bootstrap/cache /var/www/htm
 php artisan config:clear
 php artisan migrate --force
 php artisan view:cache
-php artisan route:clear
 php artisan route:cache
 
 sed -i "s/Listen 80/Listen ${PORT:-10000}/" /etc/apache2/ports.conf
