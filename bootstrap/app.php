@@ -14,12 +14,5 @@ return Application::configure(basePath: dirname(__DIR__))
         //
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        $exceptions->respond(function ($response, Throwable $e, $request) {
-            if ($request->is('chatbot') || $request->is('__chat_test')) {
-                return response()->json([
-                    'reply' => get_class($e) . ': ' . $e->getMessage()
-                ], 500);
-            }
-            return $response;
-        });
+        //
     })->create();
