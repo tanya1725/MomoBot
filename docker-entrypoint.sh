@@ -1,12 +1,16 @@
 #!/usr/bin/env bash
 set -e
 
-mkdir -p /var/www/html/storage/framework/sessions /var/www/html/storage/framework/views /var/www/html/storage/framework/cache /var/www/html/bootstrap/cache /var/www/html/database
+export APP_DEBUG=true
+export APP_ENV=local
+mkdir -p /var/www/html/storage/framework/sessions /var/www/html/storage/framework/views /var/www/html/storage/framework/cache /var/www/html/storage/logs /var/www/html/bootstrap/cache /var/www/html/database
+touch /var/www/html/storage/logs/laravel.log
 chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache /var/www/html/database
 chmod -R ug+rwX /var/www/html/storage /var/www/html/bootstrap/cache /var/www/html/database
 php artisan config:clear
 php artisan migrate --force
 php artisan view:cache
+php artisan route:clear
 php artisan route:cache
 
 sed -i "s/Listen 80/Listen ${PORT:-10000}/" /etc/apache2/ports.conf
