@@ -30,9 +30,15 @@ public function chat(Request $request)
 
         $apiKey = env('GEMINI_API_KEY');
 
+        if (!$apiKey) {
+            return response()->json([
+                'reply' => 'Gemini API key is missing. Please configure GEMINI_API_KEY.'
+            ], 500);
+        }
+
         $url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={$apiKey}";
 
-        $response = Http::post($url, [
+        $response = Http::timeout(30)->post($url, [
             "contents" => [
                 [
                     "parts" => [
@@ -42,9 +48,19 @@ public function chat(Request $request)
             ]
         ]);
 
+        if (!$response->successful()) {
+            $detail = $response->json('error.message')
+                ?? $response->body()
+                ?? 'Unknown Gemini API error';
+
+            return response()->json([
+                'reply' => "Gemini API error ({$response->status()}): {$detail}"
+            ], 502);
+        }
+
         $reply =
             $response['candidates'][0]['content']['parts'][0]['text']
-            ?? 'No response from Gemini 😭';
+            ?? 'No response from Gemini.';
 
 
         Message::create([

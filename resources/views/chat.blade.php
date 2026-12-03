@@ -353,20 +353,25 @@
                 },
                 body: JSON.stringify({ message: msg, user_id: firebaseUserId })
             })
-            .then(res => res.json())
+            .then(async res => {
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) throw new Error(data.reply || `Server Error (${res.status})`);
+                return data;
+            })
             .then(data => {
+                const reply = data.reply || "Server Error: No response from MomoBot.";
                 box.insertAdjacentHTML("beforeend", `
                     <div class="flex justify-start">
                         <div class="msg-bot px-4 py-3 max-w-[78%] shadow-sm">
-                            <div class="message-content text-sm leading-relaxed">${converter.makeHtml(data.reply)}</div>
+                            <div class="message-content text-sm leading-relaxed">${converter.makeHtml(reply)}</div>
                         </div>
                     </div>
                 `);
                 box.scrollTop = box.scrollHeight;
-                saveActiveChat(msg, data.reply);
+                saveActiveChat(msg, reply);
             })
-            .catch(() => {
-                box.insertAdjacentHTML("beforeend", '<div class="flex justify-start"><div class="msg-bot px-4 py-3 max-w-[78%] text-red-700">Unable to reach MomoBot. Please try again.</div></div>');
+            .catch(error => {
+                box.insertAdjacentHTML("beforeend", `<div class="flex justify-start"><div class="msg-bot px-4 py-3 max-w-[78%] text-red-700">${converter.makeHtml(error.message || 'Unable to reach MomoBot. Please try again.')}</div></div>`);
             });
         };
 
