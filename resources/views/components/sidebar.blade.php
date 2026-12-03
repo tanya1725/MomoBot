@@ -1,23 +1,33 @@
-<div class="w-64 h-screen bg-[#3E2522] text-[#FFF2DF] flex flex-col p-4">
-    <h2 class="text-2xl font-bold mb-4">☕ MomoBot</h2>
-
-    <button class="bg-[#8C6E63] text-white px-4 py-2 rounded-xl mb-4 hover:bg-[#7b5e57]">
-        + New Chat
-    </button>
-
-    <div class="flex-1 space-y-2 overflow-y-auto">
-        <div class="px-3 py-2 bg-[#D3A376] rounded-lg cursor-pointer hover:bg-[#c39168]">
-            Previous Chat 1
-        </div>
-
-        <div class="px-3 py-2 bg-[#D3A376] rounded-lg cursor-pointer hover:bg-[#c39168]">
-            Previous Chat 2
+<aside class="w-72 shrink-0 h-screen bg-[#302019] text-[#FFF8ED] flex flex-col border-r border-white/10">
+    <div class="px-5 py-5 border-b border-white/10">
+        <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-[#D3A376] text-[#302019] grid place-items-center text-xl shadow-lg">☕</div>
+            <div>
+                <h1 class="text-lg font-bold tracking-tight">MomoBot</h1>
+                <p class="text-xs text-[#CDBDB4]">Your AI assistant</p>
+            </div>
         </div>
     </div>
 
+    <div class="p-4">
+        <button type="button" onclick="newChat()"
+            class="w-full h-11 rounded-xl bg-[#FFF2DF] text-[#3E2522] font-semibold shadow-sm hover:bg-white transition flex items-center justify-center gap-2">
+            <span class="text-xl leading-none">+</span>
+            <span>New chat</span>
+        </button>
+    </div>
 
+    <div class="flex-1 min-h-0 px-3 pb-3">
+        <p class="px-2 mb-2 text-[11px] uppercase tracking-[0.16em] text-[#A99186]">Recent chats</p>
+        <div id="recent-chats" class="space-y-1 overflow-y-auto max-h-full">
+            <p id="recent-empty" class="px-3 py-2 text-sm text-[#A99186]">Sign in to see chats</p>
+        </div>
+    </div>
 
-    <button class="glass px-4 py-2 rounded-xl hover:bg-white/20 mt-auto">
-        Logout
-    </button>
-</div>
+    <div class="p-4 border-t border-white/10">
+        <button type="button" onclick="logoutUser()"
+            class="w-full px-4 py-2.5 rounded-xl text-sm text-[#DCCFC7] border border-white/10 hover:bg-white/10 transition">
+            Log out
+        </button>
+    </div>
+</aside>
