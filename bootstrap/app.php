@@ -14,5 +14,11 @@ return Application::configure(basePath: dirname(__DIR__))
         //
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        $exceptions->render(function (Throwable $e, \Illuminate\Http\Request $request) {
+            if ($request->is('chatbot') || $request->expectsJson()) {
+                return response()->json([
+                    'reply' => get_class($e) . ': ' . $e->getMessage()
+                ], 500);
+            }
+        });
     })->create();
