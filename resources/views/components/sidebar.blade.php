@@ -1,4 +1,4 @@
-<aside class="w-72 shrink-0 h-screen bg-[#302019] text-[#FFF8ED] flex flex-col border-r border-white/10">
+<aside id="app-sidebar" class="w-72 shrink-0 h-screen bg-[#302019] text-[#FFF8ED] flex flex-col border-r border-white/10">
     <div class="px-5 py-5 border-b border-white/10">
         <div class="flex items-center gap-3">
             <div class="w-11 h-11 rounded-2xl bg-[#D3A376] text-[#302019] grid place-items-center text-xl shadow-lg">☕</div>
@@ -10,7 +10,7 @@
     </div>
 
     <div class="p-4">
-        <button type="button" onclick="newChat()"
+        <button type="button" onclick="newChat(); closeSidebar()"
             class="w-full h-11 rounded-xl bg-[#FFF2DF] text-[#3E2522] font-semibold shadow-sm hover:bg-white transition flex items-center justify-center gap-2">
             <span class="text-xl leading-none">+</span>
             <span>New chat</span>
@@ -25,7 +25,7 @@
     </div>
 
     <div class="p-4 border-t border-white/10">
-        <button type="button" onclick="logoutUser()"
+        <button type="button" onclick="logoutUser(); closeSidebar()"
             class="w-full px-4 py-2.5 rounded-xl text-sm text-[#DCCFC7] border border-white/10 hover:bg-white/10 transition">
             Log out
         </button>

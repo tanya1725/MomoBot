@@ -65,40 +65,90 @@
             padding: 0.75rem;
             border-radius: 0.75rem;
         }
+
+        #mobile-menu-button {
+            display: none;
+        }
+
+        #sidebar-backdrop {
+            display: none;
+        }
+
+        @media (max-width: 767px) {
+            html,
+            body {
+                height: 100dvh;
+                width: 100%;
+            }
+
+            #app-sidebar {
+                position: fixed;
+                inset: 0 auto 0 0;
+                z-index: 40;
+                width: min(84vw, 18rem);
+                height: 100dvh;
+                transform: translateX(-100%);
+                transition: transform 180ms ease-out;
+            }
+
+            #app-sidebar.is-open {
+                transform: translateX(0);
+            }
+
+            #sidebar-backdrop {
+                display: none;
+                position: fixed;
+                inset: 0;
+                z-index: 30;
+                background: rgb(24 17 14 / 48%);
+            }
+
+            #sidebar-backdrop.is-open {
+                display: block;
+            }
+
+            #mobile-menu-button {
+                display: grid;
+            }
+        }
     </style>
 </head>
 
 <body class="h-screen w-screen flex text-[#3E2522]">
     @include('components.sidebar')
+    <button id="sidebar-backdrop" type="button" aria-label="Close navigation menu" onclick="closeSidebar()"></button>
 
     <main class="flex-1 min-w-0 h-screen flex flex-col bg-[#F7F4EF]">
-        <header class="h-[72px] shrink-0 px-5 md:px-8 flex items-center justify-between border-b border-[#DED4C8] bg-white/80 backdrop-blur">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full bg-[#F2E4D2] grid place-items-center text-xl">☕</div>
+        <header class="h-16 md:h-[72px] shrink-0 px-3 sm:px-5 md:px-8 flex items-center justify-between gap-2 border-b border-[#DED4C8] bg-white/80 backdrop-blur">
+            <div class="flex min-w-0 items-center gap-2 sm:gap-3">
+                <button id="mobile-menu-button" type="button" onclick="openSidebar()" class="h-10 w-10 shrink-0 place-items-center rounded-xl text-[#3E2522] hover:bg-[#F2E4D2]" aria-label="Open navigation menu">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+                </button>
+                <div class="hidden sm:grid w-10 h-10 shrink-0 rounded-full bg-[#F2E4D2] place-items-center text-xl">☕</div>
                 <div>
-                    <h2 class="font-bold text-[#3E2522]">MomoBot 5.1</h2>
-                    <p class="text-xs text-[#8C7C72]">Online assistant</p>
+                    <h2 class="truncate font-bold text-sm sm:text-base text-[#3E2522]">MomoBot 5.1</h2>
+                    <p class="hidden sm:block text-xs text-[#8C7C72]">Online assistant</p>
                 </div>
             </div>
 
             <div id="login-area">
                 <button onclick="googleLogin()"
-                    class="px-4 py-2.5 rounded-xl bg-[#4285F4] text-white text-sm font-semibold hover:bg-[#3367D6] transition shadow-sm">
-                    Sign in with Google
+                    class="px-3 sm:px-4 py-2.5 rounded-xl bg-[#4285F4] text-white text-xs sm:text-sm font-semibold hover:bg-[#3367D6] transition shadow-sm whitespace-nowrap">
+                    <span class="sm:hidden">Sign in</span><span class="hidden sm:inline">Sign in with Google</span>
                 </button>
             </div>
 
-            <div id="user-info" class="hidden items-center justify-end gap-3 min-w-[190px]">
+            <div id="user-info" class="hidden items-center justify-end gap-2 sm:gap-3 min-w-0 sm:min-w-[190px]">
                 <div class="text-right leading-tight">
-                    <span id="user-name" class="block max-w-[150px] truncate text-sm font-semibold text-[#3E2522]"></span>
-                    <span class="block mt-0.5 text-xs text-[#8C7C72]">Signed in</span>
+                    <span id="user-name" class="block max-w-[100px] sm:max-w-[150px] truncate text-xs sm:text-sm font-semibold text-[#3E2522]"></span>
+                    <span class="hidden sm:block mt-0.5 text-xs text-[#8C7C72]">Signed in</span>
                 </div>
-                <img id="user-pic" class="w-10 h-10 shrink-0 rounded-full object-cover border-2 border-white shadow"
+                <img id="user-pic" class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-full object-cover border-2 border-white shadow"
                     alt="Profile">
             </div>
         </header>
 
-        <div id="messages" class="flex-1 overflow-y-auto px-5 md:px-10 py-7 space-y-4">
+        <div id="messages" class="flex-1 overflow-y-auto px-3 sm:px-5 md:px-10 py-4 sm:py-7 space-y-3 sm:space-y-4">
             <div id="welcome-message" class="h-full min-h-52 flex items-center justify-center">
                 <div class="text-center max-w-md">
                     <div class="w-16 h-16 mx-auto mb-4 rounded-3xl bg-[#EAD9C4] grid place-items-center text-3xl">☕
@@ -110,10 +160,10 @@
             </div>
         </div>
 
-        <div class="shrink-0 px-4 md:px-8 py-4 bg-[#F7F4EF] border-t border-[#DED4C8]">
-            <div class="max-w-5xl mx-auto flex items-end gap-3 rounded-2xl border border-[#D7CBBB] bg-white p-2 shadow-sm focus-within:border-[#B88D67] focus-within:ring-2 focus-within:ring-[#D3A376]/20">
+        <div class="shrink-0 px-3 sm:px-4 md:px-8 pt-3 sm:py-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-[#F7F4EF] border-t border-[#DED4C8]">
+            <div class="max-w-5xl mx-auto flex items-end gap-2 sm:gap-3 rounded-2xl border border-[#D7CBBB] bg-white p-1.5 sm:p-2 shadow-sm focus-within:border-[#B88D67] focus-within:ring-2 focus-within:ring-[#D3A376]/20">
                 <textarea id="msg" rows="1" placeholder="Message MomoBot..."
-                    class="flex-1 resize-none max-h-32 px-3 py-2 bg-transparent outline-none text-sm text-[#3E2522] placeholder:text-[#AFA296]"></textarea>
+                    class="flex-1 min-w-0 resize-none max-h-32 min-h-10 px-2 sm:px-3 py-2 bg-transparent outline-none text-base sm:text-sm text-[#3E2522] placeholder:text-[#AFA296]"></textarea>
                 <button id="send-button" type="button" onclick="sendMessage()"
                     class="shrink-0 w-10 h-10 rounded-xl bg-[#3E2522] text-white hover:bg-[#5A3D38] transition grid place-items-center"
                     aria-label="Send message">
@@ -125,6 +175,18 @@
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/showdown/dist/showdown.min.js"></script>
+
+    <script>
+        function openSidebar() {
+            document.getElementById("app-sidebar").classList.add("is-open");
+            document.getElementById("sidebar-backdrop").classList.add("is-open");
+        }
+
+        function closeSidebar() {
+            document.getElementById("app-sidebar").classList.remove("is-open");
+            document.getElementById("sidebar-backdrop").classList.remove("is-open");
+        }
+    </script>
 
 
     <!-- FIREBASE AUTH -->
@@ -249,7 +311,7 @@
             container.innerHTML = "";
             chats.forEach(chat => {
                 container.insertAdjacentHTML("beforeend", `
-                    <button type="button" onclick="openRecentChat('${chat.id}')" class="recent-chat ${chat.id === activeChatId ? 'active' : ''} w-full text-left px-3 py-2.5 rounded-lg text-sm truncate hover:bg-white/10 transition">
+                    <button type="button" onclick="openRecentChat('${chat.id}'); closeSidebar()" class="recent-chat ${chat.id === activeChatId ? 'active' : ''} w-full text-left px-3 py-2.5 rounded-lg text-sm truncate hover:bg-white/10 transition">
                         ${chat.title.replace(/[<>]/g, '')}
                     </button>
                 `);
