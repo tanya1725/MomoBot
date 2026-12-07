@@ -237,7 +237,7 @@
 
                     saveUserToDB(user);
                     isNewChat = true;
-                    activeChatId = null;
+                    activeChatId = `chat_${Date.now()}`;
                     activeChatMessages = [];
                     updateRecentChats();
                 })
@@ -354,7 +354,7 @@
                 showLoggedInUI(user);
                 saveUserToDB(user);
                 isNewChat = true;
-                activeChatId = null;
+                activeChatId = `chat_${Date.now()}`;
                 activeChatMessages = [];
                 updateRecentChats();
                 document.getElementById("messages").innerHTML = `
@@ -362,7 +362,7 @@
                         <div class="text-center max-w-md">
                             <div class="w-16 h-16 mx-auto mb-4 rounded-3xl bg-[#EAD9C4] grid place-items-center text-3xl">☕</div>
                             <h3 class="text-xl font-bold mb-2">How can I help you today?</h3>
-                            <p class="text-sm text-[#8C7C72]">Click New chat or choose a recent conversation.</p>
+                            <p class="text-sm text-[#8C7C72]">Send a message to start chatting.</p>
                         </div>
                     </div>`;
             } else {
@@ -383,8 +383,9 @@
             }
 
             if (!activeChatId) {
-                alert("Please click New chat first.");
-                return;
+                activeChatId = `chat_${Date.now()}`;
+                isNewChat = true;
+                activeChatMessages = [];
             }
 
             const input = document.getElementById("msg");
