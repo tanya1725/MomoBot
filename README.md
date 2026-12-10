@@ -57,3 +57,13 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Plans, Firebase login, and Razorpay subscriptions
+
+The chat requires a verified Firebase login. The pricing page is available at `/pricing`. Set `FIREBASE_WEB_API_KEY` in `.env` to the Firebase project's Web API key. The server verifies Firebase ID tokens with Firebase Authentication; the browser-provided user ID is never trusted.
+
+Plans are Basic (free, 10 questions/day), Advanced (₹49/month, 50 questions/day), and Enterprise (₹199/year, unlimited questions/day). Create matching monthly/yearly plans in the Razorpay Dashboard in the same mode as the API keys, then set `RAZORPAY_ADVANCED_PLAN_ID` and `RAZORPAY_ENTERPRISE_PLAN_ID`. The server validates plan amount, currency, and billing interval before creating a subscription. Subscription cycles are set to Razorpay's documented 100-year maximum; customers can request cancellation at the end of the current billing period.
+
+Set `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` in `.env`. Configure a Razorpay webhook at `https://your-domain/api/razorpay/webhook`, set a strong webhook secret in both Razorpay and `RAZORPAY_WEBHOOK_SECRET`, and subscribe to `subscription.authenticated`, `subscription.activated`, `subscription.charged`, `subscription.pending`, `subscription.halted`, `subscription.cancelled`, `subscription.completed`, `subscription.expired`, `subscription.paused`, `subscription.resumed`, `payment.authorized`, `payment.captured`, and `payment.failed`. Webhook signatures are verified, duplicate events are idempotent, and subscription/payment transaction data is stored in the database. Sensitive card numbers/CVV are not collected or stored.
+
+Run `php artisan migrate` after configuring the database, then start with `php artisan serve` and open `/chat`. Test using Razorpay Test Mode and matching test plans/keys/webhook configuration before switching to Live Mode. Run all checks with `php artisan test`.

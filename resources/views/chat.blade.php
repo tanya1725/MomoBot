@@ -210,7 +210,7 @@
         let activeChatMessages = [];
 
         const firebaseConfig = {
-            apiKey: "AIzaSyDuPtRaZNU-MXvRUqTJzkkQKH-h2UqxLfQ",
+            apiKey: @json(config('services.firebase.web_api_key')),
             authDomain: "momobot-8c9b0.firebaseapp.com",
             projectId: "momobot-8c9b0",
             storageBucket: "momobot-8c9b0.firebasestorage.app",
@@ -223,6 +223,18 @@
         const auth = getAuth(app);
         const provider = new GoogleAuthProvider();
 
+        async function firebaseRequestHeaders(json = false) {
+            const user = auth.currentUser;
+            if (!user) throw new Error("Please sign in with Google before continuing.");
+
+            const headers = {
+                "Accept": "application/json",
+                "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content,
+                "Authorization": `Bearer ${await user.getIdToken()}`
+            };
+            if (json) headers["Content-Type"] = "application/json";
+            return headers;
+        }
 
         // -----------------------------------------------------------
         // 🔵 LOGIN FUNCTION
@@ -253,18 +265,19 @@
         }
 
         function saveUserToDB(user) {
-            fetch("/save-user", {
+            user.getIdToken().then(idToken => fetch("/save-user", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
-                    "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content
+                    "Accept": "application/json",
+                    "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content,
+                    "Authorization": `Bearer ${idToken}`
                 },
-                body: JSON.stringify({
-                    firebase_uid: user.uid,
-                    name: user.displayName,
-                    email: user.email,
-                    photo: user.photoURL
-                })
+                body: JSON.stringify({})
+            })).then(async response => {
+                if (!response.ok) throw new Error("Could not save your verified account.");
+            }).catch(error => {
+                console.error(error);
             });
         }
 
@@ -376,7 +389,7 @@
         // -----------------------------------------------------------
         // 🔵 SEND MESSAGE
         // -----------------------------------------------------------
-        window.sendMessage = function() {
+        window.sendMessage = async function() {
             if (!firebaseUserId) {
                 alert("Please sign in with Google first!");
                 return;
@@ -409,12 +422,8 @@
 
             fetch("/chatbot", {
                 method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Accept": "application/json",
-                    "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content
-                },
-                body: JSON.stringify({ message: msg, user_id: firebaseUserId })
+                headers: await firebaseRequestHeaders(true),
+                body: JSON.stringify({ message: msg })
             })
             .then(async res => {
                 const data = await res.json().catch(() => ({}));

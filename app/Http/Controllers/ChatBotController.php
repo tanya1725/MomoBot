@@ -4,23 +4,35 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
+use App\Services\QuestionQuota;
 use App\Models\Message;
 
 
 class ChatBotController extends Controller
 {
-public function chat(Request $request)
+public function chat(Request $request, QuestionQuota $questionQuota)
 {
     try {
         
         $request->validate([
-            "message" => "required",
-            "user_id" => "required"
+            "message" => "required|string|max:4000",
         ]);
 
-        $userId = $request->user_id;
+        $user = $request->user();
+        $userId = $user->firebase_uid;
         $msg = $request->message;
 
+        $usage = $questionQuota->consume($user);
+
+        if (!$usage['allowed']) {
+            return response()->json([
+                'reply' => "You've reached today's {$usage['limit']}-question limit on the {$usage['plan']} plan. Upgrade your plan or try again tomorrow.",
+                'limit' => $usage['limit'],
+                'used' => $usage['used'],
+                'plan' => $usage['plan'],
+            ], 429);
+        }
 
         Message::create([
             'user_id' => $userId,
@@ -73,13 +85,17 @@ public function chat(Request $request)
         return response()->json(['reply' => $reply]);
 
     } catch (\Throwable $e) {
+        Log::error('Chat request failed.', ['exception' => $e]);
+
         return response()->json([
-            'reply' => get_class($e) . ': ' . $e->getMessage()
+            'reply' => 'Unable to process your question right now. Please try again.',
         ], 500);
     }
 }
-public function getMessages($user_id)
+public function getMessages(Request $request, $user_id)
 {
+    abort_unless($request->user()->firebase_uid === $user_id, 403);
+
     return Message::where('user_id', $user_id)
                   ->orderBy('created_at', 'asc')
                   ->get();

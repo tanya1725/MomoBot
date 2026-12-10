@@ -35,4 +35,18 @@ return [
         ],
     ],
 
+    'razorpay' => [
+        'key' => env('RAZORPAY_KEY_ID'),
+        'secret' => env('RAZORPAY_KEY_SECRET'),
+        'webhook_secret' => env('RAZORPAY_WEBHOOK_SECRET'),
+        'plans' => [
+            'advanced' => env('RAZORPAY_ADVANCED_PLAN_ID'),
+            'enterprise' => env('RAZORPAY_ENTERPRISE_PLAN_ID'),
+        ],
+    ],
+
+    'firebase' => [
+        'web_api_key' => env('FIREBASE_WEB_API_KEY'),
+    ],
+
 ];

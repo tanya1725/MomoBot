@@ -17,6 +17,14 @@
         </button>
     </div>
 
+    <div class="px-4 pb-4">
+        <a href="/pricing"
+            class="w-full h-11 rounded-xl border border-[#D3A376]/60 text-[#FFF8ED] font-semibold hover:bg-white/10 transition flex items-center justify-center gap-2">
+            <span aria-hidden="true">✦</span>
+            <span>Pricing</span>
+        </a>
+    </div>
+
     <div class="flex-1 min-h-0 px-3 pb-3">
         <p class="px-2 mb-2 text-[11px] uppercase tracking-[0.16em] text-[#A99186]">Recent chats</p>
         <div id="recent-chats" class="space-y-1 overflow-y-auto max-h-full">
