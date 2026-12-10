@@ -66,10 +66,10 @@
                 <div>
                     <h2 class="text-xl font-bold">Advanced</h2>
                     <p class="mt-2 text-sm text-[#76675E]">For regular use</p>
-                    <p class="mt-6 text-4xl font-bold">₹49 <span class="text-base font-medium text-[#8C7C72]">/ month</span></p>
+                    <p class="mt-6 text-4xl font-bold">₹49 <span class="text-base font-medium text-[#8C7C72]">/ year</span></p>
                     <ul class="mt-6 space-y-3 text-sm text-[#5E514A]">
                         <li>✓ Up to 50 questions per day</li>
-                        <li>✓ Monthly auto-renewal</li>
+                        <li>✓ Yearly auto-renewal</li>
                         <li>✓ Cancel renewal any time</li>
                     </ul>
                 </div>

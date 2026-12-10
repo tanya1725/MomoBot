@@ -149,7 +149,7 @@ class PlansAndBillingTest extends TestCase
             'amount' => 4900,
             'currency' => 'INR',
             'status' => 'created',
-            'total_count' => 1200,
+            'total_count' => 100,
         ]);
         config([
             'services.razorpay.key' => 'rzp_test_key',
@@ -181,7 +181,7 @@ class PlansAndBillingTest extends TestCase
             'amount' => 4900,
             'currency' => 'INR',
             'status' => 'created',
-            'total_count' => 1200,
+            'total_count' => 100,
         ]);
         config([
             'services.razorpay.key' => 'rzp_test_key',
@@ -217,7 +217,7 @@ class PlansAndBillingTest extends TestCase
             'amount' => 4900,
             'currency' => 'INR',
             'status' => 'created',
-            'total_count' => 1200,
+            'total_count' => 100,
         ]);
         config(['services.razorpay.webhook_secret' => 'test-webhook-secret']);
 
@@ -228,9 +228,9 @@ class PlansAndBillingTest extends TestCase
                     'id' => 'sub_test_123',
                     'status' => 'active',
                     'paid_count' => 1,
-                    'total_count' => 1200,
+                    'total_count' => 100,
                     'current_start' => now()->timestamp,
-                    'current_end' => now()->addMonth()->timestamp,
+                    'current_end' => now()->addYear()->timestamp,
                 ]],
                 'payment' => ['entity' => [
                     'id' => 'pay_test_123',
@@ -287,7 +287,7 @@ class PlansAndBillingTest extends TestCase
             ->assertOk()
             ->assertSee('Pricing')
             ->assertSee('/pricing')
-            ->assertDontSee('Advanced · ₹49/month');
+            ->assertDontSee('₹49/month');
 
         $this->get('/pricing')
             ->assertOk()
@@ -295,6 +295,7 @@ class PlansAndBillingTest extends TestCase
             ->assertSee('10 questions per day')
             ->assertSee('Advanced')
             ->assertSee('₹49')
+            ->assertSee('Yearly auto-renewal')
             ->assertSee('50 questions per day')
             ->assertSee('Enterprise')
             ->assertSee('₹199')
