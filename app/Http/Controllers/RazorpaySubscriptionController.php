@@ -51,6 +51,13 @@ class RazorpaySubscriptionController extends Controller
                     ->first();
 
                 if ($openSubscription && $openSubscription->status === 'created' && $openSubscription->plan_key === $planKey) {
+                    if (
+                        (int) $openSubscription->total_count !== (int) $planConfig['subscription_cycles']
+                        || $openSubscription->razorpay_plan_id !== $razorpayPlanId
+                    ) {
+                        abort(409, 'Your pending checkout uses an outdated plan configuration. Cancel it before starting a new checkout.');
+                    }
+
                     return $openSubscription;
                 }
 

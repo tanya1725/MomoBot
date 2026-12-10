@@ -69,7 +69,8 @@
                     <p class="mt-6 text-4xl font-bold">₹49 <span class="text-base font-medium text-[#8C7C72]">/ year</span></p>
                     <ul class="mt-6 space-y-3 text-sm text-[#5E514A]">
                         <li>✓ Up to 50 questions per day</li>
-                        <li>✓ Yearly auto-renewal</li>
+                        <li>✓ Renews yearly for up to 5 years</li>
+                        <li>✓ Re-authorize after 5 years to continue</li>
                         <li>✓ Cancel renewal any time</li>
                     </ul>
                 </div>
@@ -86,7 +87,8 @@
                     <p class="mt-6 text-4xl font-bold">₹199 <span class="text-base font-medium text-[#8C7C72]">/ year</span></p>
                     <ul class="mt-6 space-y-3 text-sm text-[#5E514A]">
                         <li>✓ Unlimited questions per day</li>
-                        <li>✓ Annual auto-renewal</li>
+                        <li>✓ Renews yearly for up to 5 years</li>
+                        <li>✓ Re-authorize after 5 years to continue</li>
                         <li>✓ Cancel renewal any time</li>
                     </ul>
                 </div>
@@ -182,7 +184,12 @@
                 if (canResumeCheckout) button.textContent = `Continue ${plan === "advanced" ? "Advanced" : "Enterprise"} checkout`;
             }
 
-            document.getElementById("cancel-plan-button").classList.toggle(
+            const cancelButton = document.getElementById("cancel-plan-button");
+            cancelButton.dataset.pendingCheckout = String(account.subscription?.status === "created");
+            cancelButton.textContent = account.subscription?.status === "created"
+                ? "Cancel pending checkout"
+                : "Cancel auto-renewal";
+            cancelButton.classList.toggle(
                 "hidden",
                 !hasOpenSubscription || account.subscription.cancel_at_cycle_end
             );
@@ -270,7 +277,11 @@
         };
 
         window.cancelSubscription = async function() {
-            if (!window.confirm("Cancel auto-renewal? Your current paid access will continue until the end of this billing period.")) {
+            const isPendingCheckout = document.getElementById("cancel-plan-button").dataset.pendingCheckout === "true";
+            const confirmation = isPendingCheckout
+                ? "Cancel this pending checkout? You can start a new one afterward."
+                : "Cancel auto-renewal? Your current paid access will continue until the end of this billing period.";
+            if (!window.confirm(confirmation)) {
                 return;
             }
 

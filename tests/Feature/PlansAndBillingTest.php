@@ -149,7 +149,7 @@ class PlansAndBillingTest extends TestCase
             'amount' => 4900,
             'currency' => 'INR',
             'status' => 'created',
-            'total_count' => 100,
+            'total_count' => 5,
         ]);
         config([
             'services.razorpay.key' => 'rzp_test_key',
@@ -163,6 +163,36 @@ class PlansAndBillingTest extends TestCase
             'subscription_id' => 'sub_created_123',
             'plan' => 'advanced',
             'amount' => 4900,
+        ]);
+    }
+
+    public function test_user_must_cancel_created_subscription_with_old_duration_before_restarting_checkout(): void
+    {
+        $this->fakeFirebaseIdentity();
+        $user = User::create([
+            'firebase_uid' => 'verified-firebase-uid',
+            'name' => 'Verified Momo User',
+        ]);
+        PaymentSubscription::create([
+            'user_id' => $user->id,
+            'plan_key' => 'advanced',
+            'razorpay_subscription_id' => 'sub_old_duration_123',
+            'razorpay_plan_id' => 'plan_advanced_123',
+            'amount' => 4900,
+            'currency' => 'INR',
+            'status' => 'created',
+            'total_count' => 100,
+        ]);
+        config([
+            'services.razorpay.key' => 'rzp_test_key',
+            'services.razorpay.secret' => 'test-secret',
+            'services.razorpay.plans.advanced' => 'plan_advanced_123',
+        ]);
+
+        $this->postJson('/api/create-subscription', ['plan' => 'advanced'], [
+            'Authorization' => 'Bearer valid-id-token',
+        ])->assertConflict()->assertJson([
+            'error' => 'Your pending checkout uses an outdated plan configuration. Cancel it before starting a new checkout.',
         ]);
     }
 
@@ -181,7 +211,7 @@ class PlansAndBillingTest extends TestCase
             'amount' => 4900,
             'currency' => 'INR',
             'status' => 'created',
-            'total_count' => 100,
+            'total_count' => 5,
         ]);
         config([
             'services.razorpay.key' => 'rzp_test_key',
@@ -217,7 +247,7 @@ class PlansAndBillingTest extends TestCase
             'amount' => 4900,
             'currency' => 'INR',
             'status' => 'created',
-            'total_count' => 100,
+            'total_count' => 5,
         ]);
         config(['services.razorpay.webhook_secret' => 'test-webhook-secret']);
 
@@ -228,7 +258,7 @@ class PlansAndBillingTest extends TestCase
                     'id' => 'sub_test_123',
                     'status' => 'active',
                     'paid_count' => 1,
-                    'total_count' => 100,
+                    'total_count' => 5,
                     'current_start' => now()->timestamp,
                     'current_end' => now()->addYear()->timestamp,
                 ]],
@@ -295,7 +325,8 @@ class PlansAndBillingTest extends TestCase
             ->assertSee('10 questions per day')
             ->assertSee('Advanced')
             ->assertSee('₹49')
-            ->assertSee('Yearly auto-renewal')
+            ->assertSee('Renews yearly for up to 5 years')
+            ->assertSee('Re-authorize after 5 years to continue')
             ->assertSee('50 questions per day')
             ->assertSee('Enterprise')
             ->assertSee('₹199')

@@ -16,7 +16,7 @@ return [
         'daily_limit' => 50,
         'razorpay_period' => 'yearly',
         'razorpay_interval' => 1,
-        'subscription_cycles' => 100,
+        'subscription_cycles' => 5,
     ],
     'enterprise' => [
         'name' => 'Enterprise',
@@ -26,6 +26,6 @@ return [
         'daily_limit' => null,
         'razorpay_period' => 'yearly',
         'razorpay_interval' => 1,
-        'subscription_cycles' => 100,
+        'subscription_cycles' => 5,
     ],
 ];
