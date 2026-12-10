@@ -131,6 +131,8 @@
                 </div>
             </div>
 
+            <a href="/payment" class="px-3 sm:px-4 py-2.5 rounded-xl border border-[#DED4C8] text-[#6f4438] text-xs sm:text-sm font-semibold hover:bg-[#F2E4D2] transition whitespace-nowrap">Test payment</a>
+
             <div id="login-area">
                 <button onclick="googleLogin()"
                     class="px-3 sm:px-4 py-2.5 rounded-xl bg-[#4285F4] text-white text-xs sm:text-sm font-semibold hover:bg-[#3367D6] transition shadow-sm whitespace-nowrap">
