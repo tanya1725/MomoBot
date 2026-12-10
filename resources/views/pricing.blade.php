@@ -259,7 +259,9 @@
                     theme: { color: "#3E2522" }
                 });
                 checkout.on("payment.failed", response => {
-                    setPaymentStatus(response.error?.description || "Payment failed. Please try again.");
+                    const error = response.error || {};
+                    const details = [error.description, error.reason, error.code].filter(Boolean).join(" · ");
+                    setPaymentStatus(details || "Payment failed. Please try again.");
                 });
                 checkout.open();
             } catch (error) {
