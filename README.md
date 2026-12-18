@@ -58,12 +58,10 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
 
-## Plans, Firebase login, and Razorpay subscriptions
+## Firebase login and question limits
 
-The chat requires a verified Firebase login. The pricing page is available at `/pricing`. Set `FIREBASE_WEB_API_KEY` in `.env` to the Firebase project's Web API key. The server verifies Firebase ID tokens with Firebase Authentication; the browser-provided user ID is never trusted.
+The chat requires a verified Firebase login. Set `FIREBASE_WEB_API_KEY` in `.env` to the Firebase project's Web API key. The server verifies Firebase ID tokens with Firebase Authentication; the browser-provided user ID is never trusted.
 
-Plans are Basic (free, 10 questions/day), Advanced (₹49/year, 50 questions/day), and Enterprise (₹199/year, unlimited questions/day). Create matching yearly plans in the Razorpay Dashboard in the same mode as the API keys, then set `RAZORPAY_ADVANCED_PLAN_ID` and `RAZORPAY_ENTERPRISE_PLAN_ID`. The server validates plan amount, currency, and billing interval before creating a subscription. Paid subscriptions renew yearly for up to five cycles to stay within bank eMandate tenure limits; customers must re-authorize to continue after five years and can cancel renewal at any time.
+The Basic plan allows 10 questions per day. Advanced and Enterprise plan limits remain available for existing account records, but paid checkout and subscription management are currently disabled.
 
-Set `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` in `.env`. Configure a Razorpay webhook at `https://your-domain/api/razorpay/webhook`, set a strong webhook secret in both Razorpay and `RAZORPAY_WEBHOOK_SECRET`, and subscribe to `subscription.authenticated`, `subscription.activated`, `subscription.charged`, `subscription.pending`, `subscription.halted`, `subscription.cancelled`, `subscription.completed`, `subscription.expired`, `subscription.paused`, `subscription.resumed`, `payment.authorized`, `payment.captured`, and `payment.failed`. Webhook signatures are verified, duplicate events are idempotent, and subscription/payment transaction data is stored in the database. Sensitive card numbers/CVV are not collected or stored.
-
-Run `php artisan migrate` after configuring the database, then start with `php artisan serve` and open `/chat`. Test using Razorpay Test Mode and matching test plans/keys/webhook configuration before switching to Live Mode. Run all checks with `php artisan test`.
+Run `php artisan migrate` after configuring the database, then start with `php artisan serve` and open `/chat`. Run all checks with `php artisan test`.

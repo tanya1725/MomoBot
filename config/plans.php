@@ -14,9 +14,6 @@ return [
         'currency' => 'INR',
         'billing' => 'Yearly',
         'daily_limit' => 50,
-        'razorpay_period' => 'yearly',
-        'razorpay_interval' => 1,
-        'subscription_cycles' => 5,
     ],
     'enterprise' => [
         'name' => 'Enterprise',
@@ -24,8 +21,5 @@ return [
         'currency' => 'INR',
         'billing' => 'Yearly',
         'daily_limit' => null,
-        'razorpay_period' => 'yearly',
-        'razorpay_interval' => 1,
-        'subscription_cycles' => 5,
     ],
 ];

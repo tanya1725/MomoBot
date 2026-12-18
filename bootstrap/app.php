@@ -15,9 +15,6 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'firebase.auth' => AuthenticateFirebaseUser::class,
         ]);
-        $middleware->validateCsrfTokens(except: [
-            'api/razorpay/webhook',
-        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
